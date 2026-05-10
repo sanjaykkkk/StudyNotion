@@ -8,6 +8,7 @@ import StatsComponent from '../components/core/AboutPage/StatsComponent'
 import LearningGrid from '../components/core/AboutPage/LearningGrid'
 import ContactFormSection from '../components/core/AboutPage/ContactFormSection'
 import Footer from '../components/common/Footer'
+import ReviewSlider from '../components/common/ReviewSlider'
 
 const About = () => {
   return (
@@ -26,11 +27,23 @@ const About = () => {
                 </p>
             </header>
             <div className="sm:h-17.5 lg:h-37.5"></div>
-            <div className='absolute bottom-0 left-[50%] grid w-full translate-x-[-50%] 
-            translate-y-[30%] grid-cols-3 gap-3 lg:gap-5 '>
-                <img src={BannerImage1} alt="Banner Image 1" />
-                <img src={BannerImage2} alt="Banner Image 2" />
-                <img src={BannerImage3} alt="Banner Image 3" />
+                        <div className='absolute bottom-0 left-[50%] grid w-full translate-x-[-50%] 
+                        translate-y-[30%] grid-cols-3 gap-3 lg:gap-5 '>
+                                <img
+                                    src={BannerImage1}
+                                    alt="Banner Image 1"
+                                    className="shadow-[0_18px_40px_rgba(59,130,246,0.25),0_8px_20px_rgba(34,211,238,0.22)]"
+                                />
+                                <img
+                                    src={BannerImage2}
+                                    alt="Banner Image 2"
+                                    className="shadow-[0_18px_40px_rgba(59,130,246,0.25),0_8px_20px_rgba(34,211,238,0.22)]"
+                                />
+                                <img
+                                    src={BannerImage3}
+                                    alt="Banner Image 3"
+                                    className="shadow-[0_18px_40px_rgba(59,130,246,0.25),0_8px_20px_rgba(34,211,238,0.22)]"
+                                />
             </div>
         </div>
       </section>
@@ -119,8 +132,8 @@ const About = () => {
       {/* section5 */}
       <section className='mx-auto mt-20 flex flex-col w-11/12 max-w-maxContent 
       gap-10 justify-between text-white'>
-        <LearningGrid/>
-        <ContactFormSection/>
+                <LearningGrid/>
+                <ContactFormSection/>
       </section>
 
       <div className="relative mx-auto my-20 flex w-11/12 max-w-maxContent flex-col items-center justify-between gap-8 bg-richblack-900 text-white">
@@ -129,6 +142,7 @@ const About = () => {
           Reviews from other learners
         </h1>
         {/* <ReviewSlider /> */}
+        <ReviewSlider />
       </div>
 
       <Footer/>

@@ -2,6 +2,7 @@ import { useSelector } from "react-redux"
 import { FaCheck } from "react-icons/fa"
 import CourseInformationForm from "./CourseInformation/CourseInformationForm";
 import CourseBuilderForm from "./CourseBuilder/CourseBuilderForm";
+import PublishCourse from "./PublishCourse";
 
 
 const RenderSteps = () => {
@@ -27,13 +28,12 @@ const RenderSteps = () => {
     <>
         <div className="relative mb-2 flex w-full justify-center">
             {steps.map((item) => (
-            <>
+            <div className="contents" key={item.id}>
                 <div
                 className="flex flex-col items-center "
-                key={item.id}
                 >
                 <button
-                    className={`grid cursor-default aspect-square w-[34px] place-items-center rounded-full border-[1px] ${
+                    className={`grid cursor-default aspect-square w-8.5 place-items-center rounded-full border ${
                     step === item.id
                         ? "border-yellow-50 bg-yellow-900 text-yellow-50"
                         : "border-richblack-700 bg-richblack-800 text-richblack-300"
@@ -48,23 +48,20 @@ const RenderSteps = () => {
                 
                 </div>
                 {item.id !== steps.length && (
-                <>
-                    <div
-                    className={`h-[calc(34px/2)] w-[33%]  border-dashed border-b-2 ${
+                <div
+                    className={`h-4.25 w-[33%]  border-dashed border-b-2 ${
                     step > item.id  ? "border-yellow-50" : "border-richblack-500"
                     } `}
-                    ></div>
-                </>
+                ></div>
                 )}
-            </>
+            </div>
             ))}
         </div>
 
             <div className="relative mb-16 flex w-full select-none justify-between">
                 {steps.map((item) => (
-                <>
                     <div
-                    className="flex min-w-[130px] flex-col items-center gap-y-2"
+                    className="flex min-w-32.5 flex-col items-center gap-y-2"
                     key={item.id}
                     >
                 
@@ -76,14 +73,12 @@ const RenderSteps = () => {
                         {item.title}
                     </p>
                     </div>
-                
-                </>
             ))}
         </div>
 
         {step === 1 && <CourseInformationForm/>}
         {step === 2 && <CourseBuilderForm/>}
-        {/*{step === 3 && <PublishCourse/>} */}
+        {step === 3 && <PublishCourse/>} 
     </>
   )
 }

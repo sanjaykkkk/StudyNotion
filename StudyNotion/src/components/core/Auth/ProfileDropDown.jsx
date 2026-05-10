@@ -6,46 +6,67 @@ import {IoIosArrowDown} from "react-icons/io"
 import {MdSpaceDashboard} from "react-icons/md"
 import { useNavigate } from "react-router-dom";
 import {RiLogoutBoxLine} from "react-icons/ri"
+import useOnClickOutside from "../../../hooks/useOnClickOutside";
+import { AiOutlineCaretDown } from "react-icons/ai";
+import { VscDashboard, VscSignOut } from "react-icons/vsc";
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 const ProfileDropDown = () => {
     const {user} = useSelector((state) => state.profile);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [open , setOpen] = useState(false);
+    const ref = useRef(null);
+
+    useOnClickOutside(ref, () => setOpen(false));
+
+    if(!user){
+        return localStorage.setItem("token", null);
+    }
 
     return (
-        <div className="relative group">
+        <button className="relative" onClick={() => setOpen(true)}>
 
-            <div className="flex text-white flex-row items-center gap-x-2 ">
-               <img src={user?.image} className="rounded-full w-9 h-9 "/>
-                <IoIosArrowDown/>
+            <div className="flex items-center gap-x-1 ">
+               <img src={user?.image} 
+               className="aspect-square w-7.5 rounded-full object-cover"
+            />
+               <AiOutlineCaretDown className="text-sm text-richblack-100"/>
             </div>
 
+            {
+                open && (
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        ref={ref}
+                        className="absolute top-[118%] -right-8 z-1000 divide-y divide-richblack-700
+                        overflow-hidden rounded-md border border-richblack-700 bg-richblack-800"
+                    >
+                        <Link to="/dashboard/my-profile" onClick={() => setOpen(false)}>
+                            <div className="flex items-center gap-x-1 w-full px-3 py-2.5 text-sm text-richblack-100
+                            hover:bg-richblack-700 hover:text-richblack-25">
+                                <VscDashboard className="text-lg"/>
+                                Dashboard
+                            </div>
+                        </Link>
 
-            <div className="absolute opacity-0 group-hover:opacity-100 transition-all
-            duration-300 rounded-lg flex-col px-6 py-3 text-white z-50 -right-4 top-14 
-            bg-richblack-700 border border-richblack-300">
+                        <div
+                            onClick={() => {
+                                dispatch(logout(navigate));
+                                setOpen(false);
+                            }}
+                            className="flex items-center gap-x-1 w-full px-3 py-2.5 text-sm text-richblack-100
+                            hover:bg-richblack-700 hover:text-richblack-25"
+                        >
+                            <VscSignOut className="text-lg"/>
+                            Logout
+                        </div>
 
-                <IconBtn
-                onclick={() => {
-                    navigate("/dashboard/my-profile");
-                }}
-                text="Dashboard"
-                children={<MdSpaceDashboard fontSize={20}/>}
-                customClasses="flex gap-2 justify-center w-full align-middle flex-row-reverse "
-                />
-
-                <IconBtn
-                onclick={() => dispatch(logout(navigate))}
-                text="Logout"
-                children={<RiLogoutBoxLine fontSize={20}/>}
-                customClasses="flex mt-2 gap-2 justify-center align-middle flex-row-reverse"
-                /> 
-
-                <div className="h-4 w-4 absolute -top-2.25 z-50 rounded-sm border-t border-l right-6 rotate-45 bg-richblack-700"></div>
-
-            </div>
-
-        </div>
+                    </div>
+                )
+            }
+        </button>
     )
 }
 

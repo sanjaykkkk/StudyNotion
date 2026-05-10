@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { getPasswordResetToken } from "../services/operations/authAPI";
+import { GoArrowLeft } from "react-icons/go";
 
 
 
@@ -20,19 +21,19 @@ const ForgotPassword = () => {
     }
 
   return (
-    <div className="text-white flex justify-center items-center">
+    <div className="text-white flex justify-center items-center flex-col">
        {
         loading ? (
             <div>Loading...</div>
         ) : (
-            <div>
-                <h1>
+            <div className="mx-auto mt-35 max-w-100 space-y-4">
+                <h1 className="font-medium text-2xl ">
                     {
                         !emailSent ? "Reset Your Password" : "Check Your Email"
                     }
                 </h1>
 
-                <p>
+                <p className="font-normal text-sm text-richblack-300">
                     {
                         !emailSent ? 
                         "Have no fear. We will email you instructions to reset your password If you don't have access to your email we can try account recovery" 
@@ -44,8 +45,10 @@ const ForgotPassword = () => {
                 <form onSubmit={handleOnSubmit}>
                     {
                         !emailSent && (
-                            <label>
-                                <p>Email Address</p>
+                            <label className="space-y-2">
+                                <p className="text-xs font-medium text-richblack-200">
+                                    Email Address <sup className="text-pink-400">*</sup>
+                                </p>
                                 <input
                                     required
                                     type="email"
@@ -53,22 +56,25 @@ const ForgotPassword = () => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="Enter your email address"
-                                    className="w-full p-6 bg-richblack-600 text-richblack-5"
+                                    className="w-full px-3 py-2 bg-richblack-600 text-richblack-5 rounded-md"
                                 />
                             </label>
                         )
                     }
 
-                    <button type="submit" >
+                    <button type="submit"
+                        className="w-full py-2 px-3 bg-yellow-400 text-black font-semibold rounded-md mt-8"
+                    >
                         {
                             !emailSent ? "Reset Password" : "Resend Email"
                         }
                     </button>
                 </form>
 
-                <div>
-                    <Link to="/login">
-                        <p>Back to Login</p>
+                <div className="inline-flex items-center gap-2">
+                    <Link to="/login" className="inline-flex items-center gap-2">
+                        <GoArrowLeft className="text-white"/>
+                        <p className="font-normal text-sm">Back to Login</p>
                     </Link>
                 </div>
             </div>

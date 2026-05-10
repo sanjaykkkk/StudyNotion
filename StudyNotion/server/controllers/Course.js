@@ -219,11 +219,18 @@ exports.deleteCourse = async (req, res) => {
 
 exports.editCourse = async (req, res) => {
   try {
-    const courseId= req.body.courseId;
+    const courseId = req.body.courseId;
     console.log("COURSE ID:",courseId);
     console.log("JAI MATA DI!!!******************************************")
     const updates = req.body;
     console.log("updates:",updates);
+
+    if (!courseId) {
+      return res.status(400).json({
+        success: false,
+        message: "courseId is required",
+      })
+    }
 
     const course = await Course.findById(courseId);
 
@@ -231,8 +238,10 @@ exports.editCourse = async (req, res) => {
       return res.status(404).json({ error: "Course not found" })
     }
 
+    const previousCategoryId = course?.category?.toString();
+
     // If Thumbnail Image is found, update it
-    if (req.files) {
+    if (req.files && req.files.thumbnailImage) {
       console.log("thumbnail update")
       const thumbnail = req.files.thumbnailImage
       const thumbnailImage = await uploadImageToCloudinary(
@@ -244,13 +253,27 @@ exports.editCourse = async (req, res) => {
 
     // Update only the fields that are present in the request body
     for (const key in updates) {
-      if (updates.hasOwnProperty(key)) {
+      if (Object.prototype.hasOwnProperty.call(updates, key)) {
         if (key === "tag" || key === "instructions") {
           course[key] = JSON.parse(updates[key])
         } else {
           course[key] = updates[key]
         }
       }
+    }
+
+    const updatedCategoryId = course?.category?.toString();
+    if (previousCategoryId && updatedCategoryId && previousCategoryId !== updatedCategoryId) {
+      await Category.findByIdAndUpdate(
+        previousCategoryId,
+        { $pull: { courses: course._id } },
+        { new: true }
+      );
+      await Category.findByIdAndUpdate(
+        updatedCategoryId,
+        { $addToSet: { courses: course._id } },
+        { new: true }
+      );
     }
 
     await course.save()

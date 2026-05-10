@@ -110,9 +110,9 @@ const CourseInformationForm = () => {
                     formData.append("instructions", JSON.stringify(data.courseRequirements));
                 }
 
-                if(currentValues.courseImage !== course.thumbnail){
-                     formData.append("thumbnail", data.courseImage[0]);
-                }
+                 if(currentValues.courseImage !== course.thumbnail){
+                     formData.append("thumbnailImage", data.courseImage);
+                 }
 
                 setLoading(true);
                 const result = await editCourseDetails(formData, token);

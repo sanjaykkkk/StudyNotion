@@ -10,6 +10,7 @@ const userRoutes=require("./routes/User");
 const profileRoutes=require("./routes/Profile");
 const paymentRoutes=require("./routes/Payments");
 const courseRoutes=require("./routes/Course");
+const contactRoutes=require("./routes/Contact");
 
 //Connection
 const database=require("./config/database");
@@ -18,6 +19,7 @@ const cors=require("cors");
 const {cloudinaryConnect}=require("./config/cloudinary");
 const fileUpload=require("express-fileupload");
 const path = require("path");
+const os = require("os");
 const dotenv=require("dotenv");
 // Load server-local env regardless of where the process is started.
 dotenv.config({ path: path.resolve(__dirname, ".env") });
@@ -41,7 +43,6 @@ app.use(cookieParser());
 
 //To allow backend to entertain req from frontend
 const allowedOrigins = [
-  "https://study-notion-seven-nu.vercel.app",
   "http://localhost:5173",
   "http://localhost:5174",
 ];
@@ -57,7 +58,7 @@ app.use(
 app.use(
   fileUpload({
     useTempFiles:true,
-    tempFileDir:"/tmp",
+    tempFileDir: os.tmpdir(),
   })
 );
 
@@ -67,6 +68,7 @@ app.use("/api/v1/auth",userRoutes);
 app.use("/api/v1/profile",profileRoutes);
 app.use("/api/v1/course",courseRoutes);
 app.use("/api/v1/payment",paymentRoutes);
+app.use("/api/v1/reach",contactRoutes);
 
 
 //default route

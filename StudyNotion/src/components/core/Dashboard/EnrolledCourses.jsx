@@ -2,6 +2,7 @@ import { getUserEnrolledCourses } from '../../../services/operations/profileAPI'
 import { useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ProgressBar from '@ramonak/react-progress-bar';
 
 const EnrolledCourses = () => {
 
@@ -21,12 +22,14 @@ const EnrolledCourses = () => {
     }
 
     useEffect(() => {
-        getEnrolledCourses();
-    },[]);
+        if (token) {
+            getEnrolledCourses();
+        }
+    }, [token]);
 
 
   return (
-    <div>
+    <div className='mx-auto w-11/12 max-w-250 py-10'>
         <div className='text-3xl text-richblack-50'>Enrolled Courses</div>
         {
             !enrolledCourses ? (
@@ -39,16 +42,18 @@ const EnrolledCourses = () => {
                 </p>
             ) : (
                 <div className='my-8 text-richblack-5'>
-                    <div className='flex-rounded-t-lg bg-richblack-500'>
+                    <div className='flex rounded-t-lg bg-richblack-500'>
                         <p className='w-[45%] px-5 py-3'>Course Name</p>
                         <p className='w-1/4 px-2 py-3'>Durations</p>
                         <p className='flex-1 px-2 py-3'>Progress</p>
                     </div>
                     {/* Cards shure hote h ab */}
                     {
-                        enrolledCourses.map((course, index, arr) => {
-                            <div className={`flex items-center border border-richblack-700 ${
-                                index === arr.length - 1 ? "rounded-b-lg" : "rounded-none"}`}
+                        enrolledCourses.map((course, index, arr) => (
+                            <div
+                                className={`flex items-center border border-richblack-700 ${
+                                    index === arr.length - 1 ? "rounded-b-lg" : "rounded-none"
+                                }`}
                                 key={index}
                             >
                                 <div 
@@ -75,9 +80,17 @@ const EnrolledCourses = () => {
 
                                 <div className='flex w-1/5 flex-col gap-2 px-2 py-3'>
                                     <p>Progress: {course.progressPercentage || 0}%</p>
+                                    <ProgressBar
+                                        completed={course.progressPercentage || 0}
+                                        height="8px"
+                                        width="100%"
+                                        baseBgColor="#000000"
+                                        bgColor="#EF476F"
+                                        isLabelVisible={false}
+                                    />
                                 </div>
                             </div>
-                        })
+                        ))
                     }
                 </div>
             )

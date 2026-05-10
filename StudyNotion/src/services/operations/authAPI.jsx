@@ -182,10 +182,13 @@ export function resetPassword(password, confirmPassword, token, navigate) {
       }
 
       toast.success("Password Reset Successfully")
-      navigate("/login")
+      if (navigate) {
+        navigate("/login")
+      }
     } catch (error) {
       console.log("RESETPASSWORD ERROR............", error)
-      toast.error("Failed To Reset Password")
+      const message = error?.response?.data?.message || "Failed To Reset Password"
+      toast.error(message)
     }
     toast.dismiss(toastId)
     dispatch(setLoading(false))

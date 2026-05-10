@@ -1,6 +1,7 @@
 import { HomePageExplore } from "../../../data/homepage-explore";
 import HighlightText from "../../core/HomePage/HighlightText";
 import { useState } from "react";
+import CourseCard from "./CourseCard";
 
 
 const tabsName = [
@@ -27,7 +28,7 @@ const ExploreMore = () => {
   return (
     <div>
 
-      <div className="text-4xl font-semibold text-center">
+      <div className="text-3xl font-semibold text-center lg:text-4xl">
         Unlock the
         <HighlightText text={"Power of Code"} />
       </div>
@@ -36,15 +37,15 @@ const ExploreMore = () => {
         Learn to build anything you can imagine
       </p>
 
-      <div className="flex flex-row rounded-full bg-richblack-800 mb-5 border-richblack-100
+      <div className="mt-5 flex flex-row rounded-full bg-richblack-800 mb-3 border-richblack-100
       px-1 py-1">
         {
             tabsName.map((element, index) => {
                 return (
-                    <div className={`text-[16px] flex flex-row items-center gap-2
+                    <div className={`text-[13px] lg:text-[16px] flex flex-row items-center gap-2
                     ${currentTab === element ? "bg-richblack-900 text-richblack-5 font-medium" 
                         : "text-richblack-200"} rounded-full transition-all duration-200 cursor-pointer 
-                        hover:bg-richblack-900 hover:text-richblack-5 px-7 py-2`}
+                        hover:bg-richblack-900 hover:text-richblack-5 text-center px-3 py-1 lg:px-7 lg:py-2`}
                         key={index}
                         onClick={() => setMyCards(element)}
                     >
@@ -59,20 +60,20 @@ const ExploreMore = () => {
 
       {/* Course Cards ka group */}
 
-      {/* <div className="absolute flex flex-row gap-10 justify-between w-full">
+      <div className="flex gap-9 w-full justify-center mt-5 flex-wrap lg:absolute lg:-mt-16 right-0 left-0 mr-auto ml-auto">
         {
             courses.map((element, index) => {
                 return (
-                    // <CourseCard
-                    //     key={index}
-                    //     cardData={element}
-                    //     currentCard={currentCard}
-                    //     setCurrentCard={setCurrentCard}
-                    // />
+                    <CourseCard
+                        key={index}
+                        cardData={element}
+                        currentCard={currentCard}
+                        setCurrentCard={setCurrentCard}
+                    />
                 )
             })
         }
-      </div> */}
+      </div>
 
     </div>
   )

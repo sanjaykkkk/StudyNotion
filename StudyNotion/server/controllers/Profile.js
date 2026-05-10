@@ -138,6 +138,7 @@ exports.updateDisplayPicture = async (req, res) => {
 exports.getEnrolledCourses = async (req, res) => {
   try {
     const userId = req.user.id
+    console.log("[Profile] getEnrolledCourses for user", { userId });
     const userDetails = await User.findOne({
       _id: userId,
     })
@@ -153,7 +154,19 @@ exports.getEnrolledCourses = async (req, res) => {
       .exec()
 
 
-      const userDetailsNew = userDetails.toObject()
+    if (!userDetails) {
+      console.log("[Profile] User not found", { userId });
+      return res.status(400).json({
+        success: false,
+        message: `Could not find user with id: ${userId}`,
+      })
+    }
+
+    const userDetailsNew = userDetails.toObject()
+	console.log("[Profile] Courses found", {
+	  userId,
+	  courseCount: userDetailsNew.courses?.length || 0
+	});
 	  var SubsectionLength = 0
 	  for (var i = 0; i < userDetailsNew.courses.length; i++) {
 		let totalDurationInSeconds = 0
@@ -189,12 +202,10 @@ exports.getEnrolledCourses = async (req, res) => {
 
 
 
-    if (!userDetails) {
-      return res.status(400).json({
-        success: false,
-        message: `Could not find user with id: ${userDetails}`,
-      })
-    }
+    console.log("[Profile] Returning enrolled courses", {
+      userId,
+      courseCount: userDetailsNew.courses?.length || 0
+    });
     return res.status(200).json({
       success: true,
       data: userDetailsNew.courses,

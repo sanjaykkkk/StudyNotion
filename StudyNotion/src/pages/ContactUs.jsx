@@ -3,7 +3,7 @@ import { HiMiniGlobeEuropeAfrica } from "react-icons/hi2";
 import { IoCall } from "react-icons/io5";
 import ContactFormSection from "../components/core/AboutPage/ContactFormSection";
 import Footer from "../components/common/Footer";
-// import ReviewSlider from "../components/common/ReviewSlider";
+import ReviewSlider from "../components/common/ReviewSlider";
 const ContactWays=[
   {
     method:"Chat on us",
@@ -30,64 +30,65 @@ const ContactUs=()=>{
 
         <div className="w-11/12 mb-24 max-w-maxContent mx-auto">
 
-{/* Section 1 */}
-<section className="flex flex-col lg:flex-row mt-20 mx-auto gap-10 w-full  justify-between">
+            {/* Section 1 */}
+            <section className="flex flex-col lg:flex-row mt-20 mx-auto gap-10 w-full  justify-between">
 
-  {/* Contact Ways */}
-  <div className="bg-[#161D29] md:w-fit mx-auto lg:m-0 lg:w-[40%] h-fit p-10 flex flex-col gap-12 rounded-lg">
-  {
-    ContactWays.map((element,index)=>(
-      <div className="flex  gap-2">
-        {
-          index===0 && (
-            <HiMiniChatBubbleLeftRight color="white" fontSize={24}/>
-          )
-        }
+              {/* Contact Ways */}
+              <div className="bg-[#161D29] md:w-fit mx-auto lg:m-0 lg:w-[40%] h-fit p-10 flex flex-col gap-12 rounded-lg">
+              {
+                ContactWays.map((element,index)=>(
+                  <div key={`${element.method}-${index}`} className="flex  gap-2">
+                    {
+                      index===0 && (
+                        <HiMiniChatBubbleLeftRight color="white" fontSize={24}/>
+                      )
+                    }
 
-        {
-          index===1 && (
-            <HiMiniGlobeEuropeAfrica fontSize={24} color="white"/>
-          )
-        }
+                    {
+                      index===1 && (
+                        <HiMiniGlobeEuropeAfrica fontSize={24} color="white"/>
+                      )
+                    }
 
-        {
-          index===2 && (
-            <IoCall  fontSize={24} color="white"/>
-          )
-        }
+                    {
+                      index===2 && (
+                        <IoCall  fontSize={24} color="white"/>
+                      )
+                    }
 
-        <div className="flex flex-col gap-1">
-          <h2 className="text-[18px] leading-6.5 font-semibold text-[#F1F2FF]">
-            {element.method}
-          </h2>
-          <p className="text-[14px] leading-5.5 font-medium text-[#999DAA]">
-            {element.description}
-          </p>
-          <p className="text-[14px] leading-5.5 font-medium text-[#999DAA]">
-            {element.contact}
-          </p>
-        </div>
-       
-      </div>
-    ))
-  }
-  </div>
+                    <div className="flex flex-col gap-1">
+                      <h2 className="text-[18px] leading-6.5 font-semibold text-[#F1F2FF]">
+                        {element.method}
+                      </h2>
+                      <p className="text-[14px] leading-5.5 font-medium text-[#999DAA]">
+                        {element.description}
+                      </p>
+                      <p className="text-[14px] leading-5.5 font-medium text-[#999DAA]">
+                        {element.contact}
+                      </p>
+                    </div>
+                  
+                  </div>
+                ))
+              }
+              </div>
 
 
-  {/* Contact Form */}
-  <div className="text-white border border-[#424854] px-5 md:px-10 py-5 rounded-lg ">
-    <ContactFormSection 
-    heading={"Got a Idea? We’ve got the skills. Let’s team up"} 
-    caption={"Tall us more about yourself and what you’re got in mind."} />
-  </div>
-</section>
+              {/* Contact Form */}
+              <div className="text-white">
+                <ContactFormSection 
+                heading={"Got a Idea? We’ve got the skills. Let’s team up"} 
+                caption={"Tall us more about yourself and what you’re got in mind."} />
+              </div>
+            </section>
 
-{/* Section 2 */}
-<section>
-<h2 className=" mt-10 mb-5 text-center text-3xl font-bold text-white">Review From Other Learners</h2>
-{/* <ReviewSlider/> */}
-  {/* Review SLider here */}
-</section>
+            {/* Section 2 */}
+            <section>
+                <h2 className=" mt-10 mb-5 text-center text-3xl font-bold text-white">Review From Other Learners</h2>
+                {/* <ReviewSlider/> */}
+                <ReviewSlider/>
+            
+            </section>
 
 
         </div>

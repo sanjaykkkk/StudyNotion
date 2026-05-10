@@ -4,6 +4,7 @@ import { GiNinjaStar } from "react-icons/gi";
 import { RiDeleteBin6Line } from "react-icons/ri"; 
 import { removeFromCart } from "../../../../slices/cartSlice";
 import { useDispatch } from "react-redux";
+import { GetAvgRating } from "../../../../utils/avgRating";
 
 const RenderCartCourses = () => {
 
@@ -12,14 +13,19 @@ const RenderCartCourses = () => {
 
   return (
     <div className="flex text-white flex-1 flex-col">
-      {
-        cart.map((course,index) => {
-            <div
-               key={course._id}
-               className={`flex w-full flex-wrap items-start justify-between gap-6 ${
-                index !== cart.length - 1 && "border-b border-b-richblack-400 pb-6"
-               } ${index !== 0 && "mt-6"}`}
-            >
+        {
+                    cart.map((course,index) => {
+                        const avgRating = GetAvgRating(course?.ratingAndReviews);
+                        const safeRating = Number.isFinite(avgRating) ? avgRating : 0;
+                        const displayRating = Math.round(safeRating * 2) / 2;
+
+                        return (
+                <div
+                    key={course._id}
+                    className={`flex w-full flex-wrap items-start justify-between gap-6 ${
+                     index !== cart.length - 1 && "border-b border-b-richblack-400 pb-6"
+                    } ${index !== 0 && "mt-6"}`}
+                >
                 <div className="flex flex-1 flex-col gap-4 xl:flex-row">
                     <img 
                     src={course?.thumbnail} alt={course?.courseName}
@@ -33,12 +39,15 @@ const RenderCartCourses = () => {
                             {course?.category?.name}
                         </p>
                         <div className="flex items-center gap-2">
-                            <span className="text-yellow-5">4.8</span>
+                            <span className="text-yellow-5">
+                                {displayRating}
+                            </span>
                             <ReactStars 
                                 count={5}
-                                value={course?.ratingAndReviews?.length}
+                                value={displayRating}
                                 size={20}
                                 edit={false}
+                                isHalf={true}
                                 activeColor="#ffd700"
                                 emptyIcon={<GiNinjaStar/>}
                                 fullIcon={<GiNinjaStar/>}
@@ -66,9 +75,8 @@ const RenderCartCourses = () => {
                         Rs {course?.price}
                     </p>
                 </div>
-
             </div>
-        })
+        )})
       }
     </div>
   )

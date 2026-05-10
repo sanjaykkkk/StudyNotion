@@ -84,7 +84,7 @@ function LoginForm() {
             </label>
                     
             <button type="Submit"
-            className="mt-6 rounded-lg bg-yellow-50 px-3 py-2 text-black font-medium text-richblack-900 ">
+            className="mt-6 rounded-lg bg-yellow-300 px-3 py-2 text-black font-medium text-richblack-900 ">
                 Sign In
             </button>
         </form>

@@ -7,12 +7,12 @@ exports.createSubSection = async (req, res) => {
   try {
     // Extract necessary information from the request body
     const { sectionId, title, description } = req.body
-    const video = req.files.video
+    const video = req.files?.video
 
     // Check if all necessary fields are provided
     if (!sectionId || !title || !description || !video) {
       return res
-        .status(404)
+        .status(400)
         .json({ success: false, message: "All Fields are Required" })
     }
     console.log(video)
@@ -72,7 +72,7 @@ exports.updateSubSection = async (req, res) => {
     if (description !== undefined) {
       subSection.description = description
     }
-    if (req.files && req.files.video !== undefined) {
+    if (req.files?.video) {
       const video = req.files.video
       const uploadDetails = await uploadImageToCloudinary(
         video,

@@ -12,10 +12,6 @@ const {
     getCourseDetails
 }= require("../controllers/Course");
 
-const {
-    updateCourseProgress
-} = require("../controllers/CourseProgress");
-
 //Categories controllers
 const {
     showAllCategories,
@@ -44,6 +40,10 @@ const {
     getAllRating
 } = require("../controllers/RatingAndReview");
 
+const {
+    updateCourseProgress
+} = require("../controllers/courseProgress");
+
 //Middleware
 const { auth, isInstructor, isStudent, isAdmin } = require("../middleware/auth");
 
@@ -56,6 +56,8 @@ router.post("/createCourse", auth, isInstructor, createCourse);
 router.post("/editCourse", auth, isInstructor, editCourse);
 //Delete course
 router.post("/deleteCourse", auth, isInstructor, deleteCourse);
+
+
 //Get all courses
 router.get("/getInstructorCourses", auth, isInstructor, getInstructorCourses);
 //Get all courses
@@ -78,7 +80,7 @@ router.get("/getAllCourses", getAllCourses);
 router.post("/getCourseDetails", getCourseDetails);
 
 
-router.post("/updateCourseProgress",auth,isStudent,updateCourseProgress);
+router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress);
 // ********************************************************************************************************
 //                                      Category routes (Only by Admin)
 // ********************************************************************************************************

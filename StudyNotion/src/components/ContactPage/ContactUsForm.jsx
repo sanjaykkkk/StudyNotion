@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useEffect } from 'react'
-// import { apiConnector } from '../../services/apiconnector'
-// import { contactusEndpoints } from '../../services/apis'
+import { apiConnector } from '../../services/apiconnector'
+import { contactusEndpoint } from '../../services/apis'
+import { toast } from 'react-hot-toast'
 import CountryCode from '../../data/countrycode.json'
 
 const ContactUsForm = () => {
@@ -16,20 +17,27 @@ const ContactUsForm = () => {
     } = useForm();
 
     const submitContactForm = async (data) => {
+        if (loading) {
+            return;
+        }
         console.log("Logging Data", data);
         try{
             setLoading(true);
-            // const response = await apiConnector(
-            //     "POST",
-            //     contactusEndpoints.CONTACT_US_API,
-            //     data
-            // );
-            const response = {status:"OK"};
-            console.log("Logging response",response);
+            const response = await apiConnector(
+                "POST",
+                contactusEndpoint.CONTACT_US_API,
+                data
+            );
+            if (!response?.data?.success) {
+                throw new Error(response?.data?.message || "Failed to send message");
+            }
+            console.log("Logging response", response?.data);
+            toast.success("Message sent successfully");
             setLoading(false);
         }
         catch(error){
             console.log("Error:", error.message);
+            toast.error(error.message || "Failed to send message");
             setLoading(false);
         }
     }
@@ -47,7 +55,8 @@ const ContactUsForm = () => {
     }, [isSubmitSuccessful, reset]);
 
   return (
-    <form onSubmit={handleSubmit(submitContactForm)}>
+    <form onSubmit={handleSubmit(submitContactForm)}
+    >
 
         <div className='flex flex-col gap-5'>
             <div className='flex flex-col md:flex-row w-full gap-5'>
@@ -206,9 +215,16 @@ const ContactUsForm = () => {
                 }
             </div>
 
-            <button type='submit' 
-            className='rounded-md bg-yellow-300 text-center text-sm px-6 py-3 text-[16px] font-semibold text-black'>
-                Send Message
+            <button
+            type='submit'
+            disabled={loading}
+            className={`rounded-md text-center text-sm px-6 py-3 text-[16px] font-semibold ${
+                loading
+                ? "bg-richblack-500 text-richblack-200 cursor-not-allowed"
+                : "bg-yellow-300 text-black"
+            }`}
+            >
+                {loading ? "Sending..." : "Send Message"}
             </button>
 
         </div>

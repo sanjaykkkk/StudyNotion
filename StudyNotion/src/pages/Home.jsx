@@ -9,6 +9,7 @@ import LearningLanguageSection from '../components/core/HomePage/LearningLanguag
 import InstructorSection from '../components/core/HomePage/InstructorSection'
 import Footer from '../components/common/Footer'
 import ExploreMore from '../components/core/HomePage/ExploreMore'
+import ReviewSlider from '../components/common/ReviewSlider'
 
 
 const Home = () => {
@@ -50,8 +51,9 @@ const Home = () => {
             </CTAButton>
         </div>
 
-        <div className='mx-3 my-12 shadow-blue-200 '>
-          <video muted loop autoPlay >
+                <div className='mx-3 my-12 w-full max-w-4xl rounded-xl border border-richblack-700 bg-richblack-800 p-2 
+                shadow-[0_18px_40px_rgba(59,130,246,0.25),0_8px_20px_rgba(34,211,238,0.22)]'>
+                    <video muted loop autoPlay className="w-full rounded-lg">
             <source src={Banner} type="video/mp4" />
           </video>
         </div>
@@ -60,7 +62,7 @@ const Home = () => {
         <div>
             <CodeBlock position={"lg:flex-row"}
             heading={
-                <div className='text-4xl font-semibold'>
+                <div className='text-2xl font-semibold lg:text-4xl sm:w-full'>
                     Unlock Your{" "}
                     <HighlightText text={"coding potential"} />{" "}
                     with Our online courses
@@ -87,7 +89,7 @@ const Home = () => {
                 `<!DOCTYPE html>\n <html lang="en">\n<head>\n<title>This is myPage</title>\n</head>\n<body>\n<h1><a href="/">Header</a></h1>\n<nav> <a href="/one">One</a> <a href="/two">Two</a> <a href="/three">Three</a>\n</nav>\n</body>`
             }
             codeColor={"text-yellow-25"}
-            backgroundGradient={<div className="codeblock1 absolute"></div>}
+            backgroundGradient={"grad"}
             
         />
         </div>
@@ -123,7 +125,7 @@ const Home = () => {
                 `<!DOCTYPE html>\n <html lang="en">\n<head>\n<title>This is myPage</title>\n</head>\n<body>\n<h1><a href="/">Header</a></h1>\n<nav> <a href="/one">One</a> <a href="/two">Two</a> <a href="/three">Three</a>\n</nav>\n</body>`
             }
             codeColor={"text-yellow-25"}
-            backgroundGradient={<div className="codeblock1 absolute"></div>}
+            backgroundGradient={"grad2"}
         />
         </div>
 
@@ -193,6 +195,9 @@ const Home = () => {
 
         <h2 className="text-center text-4xl font-semibold mt-10">Reviews from other learners</h2>
         {/* Reviews Slider */}
+        <div className='w-full'>
+            <ReviewSlider />
+        </div>
         
       </div>
 

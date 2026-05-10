@@ -7,7 +7,11 @@ const User = require('../models/User');
 exports.auth = async (req, res, next) => {
     try {
         //extract token from headers
-        const token = req.cookies.token || req.body.token || req.header("Authorization").replace("Bearer ", "");
+        const authHeader = req.header("Authorization");
+        const token =
+            (req.cookies && req.cookies.token) ||
+            (req.body && req.body.token) ||
+            (authHeader ? authHeader.replace("Bearer ", "") : null);
 
         //if no token is present, return error response
         if (!token) {

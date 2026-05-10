@@ -75,14 +75,14 @@ function Navbar() {
                                     <p>{link.title}</p>
                                     <BsChevronDown/>
 
-                                    <div className="invisible absolute left-[50%] top-[50%] 
-                                    translate-x-[-50%] translate-y-[80%]
+                                    <div className="invisible absolute left-1/2 top-full mt-3 z-50
+                                    -translate-x-1/2
                                     flex flex-col rounded-md bg-richblack-5 p-4 text-richblack-900
                                     opacity-0 transition-all duration-200 group-hover:visible 
                                     group-hover:opacity-100 lg:w-75">
 
-                                      <div className="absolute left-[50%] top-0 translate-x-[80%] 
-                                      translate-y-[-45%] h-6 w-6 rotate-45 rounded bg-richblack-5">
+                                      <div className="absolute left-1/2 top-0 -translate-x-1/2 z-50
+                                      -translate-y-1/2 h-4 w-4 rotate-45 rounded bg-richblack-5">
                                       </div>
 
                                       { 
@@ -90,11 +90,7 @@ function Navbar() {
                                           <p className="text-center">Loading...</p>
                                         ) : subLinks.length ? (
                                           <>
-                                            {subLinks
-                                              ?.filter(
-                                                (subLink) => subLink?.courses?.length > 0
-                                              )
-                                              ?.map((subLink, i) => (
+                                            {subLinks?.map((subLink, i) => (
                                                 <Link
                                                   to={`/catalog/${subLink.name
                                                     .split(" ")
@@ -175,18 +171,14 @@ function Navbar() {
                     >
                       <p>{link.title}</p>
                       <BsChevronDown />
-                      <div className="invisible absolute left-[50%] top-[50%] z-1000 flex w-50 translate-x-[-50%] translate-y-[3em] flex-col rounded-lg bg-richblack-5 p-4 text-richblack-900 
-                      opacity-0 transition-all duration-150 group-hover:visible group-hover:translate-y-[1.65em] group-hover:opacity-100 lg:w-75">
-                        <div className="absolute  left-[50%] top-0 -z-10 h-6 w-6 translate-x-[80%] translate-y-[-40%] rotate-45 select-none rounded bg-richblack-5"></div>
+                      <div className="invisible absolute left-1/2 top-full z-50 mt-3 flex w-50 -translate-x-1/2 flex-col rounded-lg bg-richblack-5 p-4 text-richblack-900 
+                      opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 lg:w-75">
+                        <div className="absolute left-1/2 top-0 z-50 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rotate-45 select-none rounded bg-richblack-5"></div>
                         {loading ? (
                           <p className="text-center">Loading...</p>
                         ) : subLinks.length ? (
                           <>
-                            {subLinks
-                              ?.filter(
-                                (subLink) => subLink?.courses?.length > 0
-                              )
-                              ?.map((subLink, i) => (
+                            {subLinks?.map((subLink, i) => (
                                 <Link
                                   to={`/catalog/${subLink.name
                                     .split(" ")

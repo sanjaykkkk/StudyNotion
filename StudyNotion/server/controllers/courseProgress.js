@@ -3,12 +3,19 @@ const SubSection=require("../models/SubSection");
 
 
 exports.updateCourseProgress=async(req,res)=>{
-    const {courseId,subsectionId}=req.body;
+    const { courseId, subSectionId, subsectionId } = req.body;
+    const normalizedSubSectionId = subSectionId || subsectionId;
     const userId=req.user.id;
 
     try{
+        if (!courseId || !normalizedSubSectionId) {
+            return res.status(400).json({
+                success: false,
+                message: "courseId and subSectionId are required"
+            })
+        }
         //check if valid subSection 
-        const subSection= await SubSection.findById(subsectionId);
+        const subSection= await SubSection.findById(normalizedSubSectionId);
         
         if(!subSection){
             return res.status(404).json({
@@ -32,7 +39,7 @@ exports.updateCourseProgress=async(req,res)=>{
 
         else{
             //check for re-completing video/subsection
-            if(courseProgress.completedVideos.includes(subsectionId)){
+            if(courseProgress.completedVideos.includes(normalizedSubSectionId)){
                 return res.status(400).json({
                     success:false,
                     message:"Video/SubSection already completed"
@@ -40,7 +47,7 @@ exports.updateCourseProgress=async(req,res)=>{
             }
 
             //push in completedVideos
-            courseProgress.completedVideos.push(subsectionId);
+            courseProgress.completedVideos.push(normalizedSubSectionId);
 
 
             //save this state

@@ -16,12 +16,15 @@ exports .createSection = async (req, res) => {
         //create section
         const newSection = await Section.create({ sectionName });
         //update course with section id
-        const updatedCourseDetails = await Courses.findByIdAndUpdate(
-            courseId,
-            { $push: { courseContent: newSection._id } },
-            { new: true }
-        );
-        //use populate to replace section/subsection both in the updatedCourseDetails
+                const updatedCourseDetails = await Courses.findByIdAndUpdate(
+                        courseId,
+                        { $push: { courseContent: newSection._id } },
+                        { new: true }
+                )
+                    .populate({
+                        path: "courseContent",
+                        populate: { path: "subSection" },
+                    });
         //return response
         return res.status(200).json({
             success:true,
@@ -42,25 +45,29 @@ exports .createSection = async (req, res) => {
 exports.updateSection = async (req, res) => {
     try{
         //data input from request body
-        const { sectionName, sectionId } = req.body;
+        const { sectionName, sectionId, courseId } = req.body;
         //validation
-        if(!sectionName || !sectionId){
+        if(!sectionName || !sectionId || !courseId){
             return res.status(400).json({
                 success:false,
                 message:"Missing Properties"
             })
         }
         //update section
-        const section = await Section.findByIdAndUpdate(
+        await Section.findByIdAndUpdate(
             sectionId,
             { sectionName },
             { new: true }
         );
+        const updatedCourseDetails = await Courses.findById(courseId).populate({
+            path: "courseContent",
+            populate: { path: "subSection" },
+        });
         //return response
         return res.status(200).json({
             success:true,
             message:"Section updated successfully",
-            section
+            data: updatedCourseDetails
         })
     }
     catch(error){
@@ -76,13 +83,29 @@ exports.updateSection = async (req, res) => {
 exports.deleteSection = async (req, res) => {
     try{
         //data input from request body
-        const { sectionId} = req.body;
+        const { sectionId, courseId } = req.body;
+        if (!sectionId || !courseId) {
+            return res.status(400).json({
+                success: false,
+                message: "Missing Properties"
+            })
+        }
         //delete section
         await Section.findByIdAndDelete(sectionId);
+        //remove section from course and return updated course
+        const updatedCourseDetails = await Courses.findByIdAndUpdate(
+            courseId,
+            { $pull: { courseContent: sectionId } },
+            { new: true }
+        ).populate({
+            path: "courseContent",
+            populate: { path: "subSection" },
+        });
         //return response
         return res.status(200).json({
             success:true,
-            message:"Section deleted successfully"
+            message:"Section deleted successfully",
+            data: updatedCourseDetails
         })
     }
     catch(error){

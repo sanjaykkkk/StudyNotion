@@ -70,7 +70,10 @@ exports.categoryPageDetails = async (req,res) => {
         const selectedCategory = await Category.findById(categoryId).populate({
             path:"courses",
             match: { status: "Published" },
-            populate: "ratingAndReviews"
+            populate: [
+                { path: "ratingAndReviews" },
+                { path: "instructor", select: "firstName lastName" }
+            ]
         }).exec();
 
         console.log("Selected Category:" , selectedCategory);
@@ -98,15 +101,33 @@ exports.categoryPageDetails = async (req,res) => {
             _id: { $ne: categoryId}
         });
 
-        let differentCategory = await Category.findOne(
-            categoriesExceptSelected[getRandomInt(categoriesExceptSelected.length)]._id
-        ).populate({
-            path: "courses",
-            match: {status:"Published"}
-        }).exec();
+        let differentCategory = null;
+        if (categoriesExceptSelected.length > 0) {
+            const randomCategoryId = categoriesExceptSelected[getRandomInt(categoriesExceptSelected.length)]._id;
+            differentCategory = await Category.findById(randomCategoryId)
+                .populate({
+                    path: "courses",
+                    match: { status: "Published" },
+                    populate: [
+                        { path: "ratingAndReviews" },
+                        { path: "instructor", select: "firstName lastName" }
+                    ]
+                })
+                .exec();
+        }
 
-        const allCourses = allCategories.flatMap((category) => category.courses);
-        const mostSellingCourses = allCourses.sort((a,b) => b.sold - a.sold).slice(0,10)
+        const allCategories = await Category.find({}).populate({
+            path: "courses",
+            match: { status: "Published" },
+            populate: [
+                { path: "ratingAndReviews" },
+                { path: "instructor", select: "firstName lastName" }
+            ]
+        }).exec();
+        const allCourses = allCategories.flatMap((category) => category.courses || []);
+        const mostSellingCourses = allCourses
+            .sort((a, b) => (b.sold || 0) - (a.sold || 0))
+            .slice(0, 10);
         res.status(200).json({
             success: true,
             data: {
